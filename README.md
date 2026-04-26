@@ -1,5 +1,7 @@
 # ComfyUI-WorkflowPrompt
 
+[中文](#中文使用说明) | [English](#english-documentation)
+
 让你用“工作流文件名”来提交任务，而不是把整份 prompt JSON 塞进 `/prompt`。
 
 它会把 **UI 版本工作流**（`nodes/links/widgets_values` 结构）自动转换成 **API 版本 prompt**（`{ nodeId: { class_type, inputs } }` 结构），并在提交前调用 ComfyUI 的 `validate_prompt` 做校验，确保**格式正确、流程能跑**。
