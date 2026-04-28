@@ -369,6 +369,29 @@ def _read_json_file(path: str):
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
+def _build_extra_pnginfo(workflow_name: str, prompt_graph: dict) -> dict:
+    extra_pnginfo = {"workflowName": workflow_name}
+    user_file = _resolve_user_default_workflow_file(workflow_name)
+    if user_file and os.path.isfile(user_file):
+        try:
+            user_json = _read_json_file(user_file)
+            if _is_ui_workflow_dict(user_json):
+                extra_pnginfo["workflow"] = user_json
+        except Exception:
+            pass
+    if "workflow" not in extra_pnginfo:
+        workflow_file = _resolve_workflow_file(workflow_name)
+        if workflow_file and os.path.isfile(workflow_file):
+            try:
+                wf_json = _read_json_file(workflow_file)
+                if _is_ui_workflow_dict(wf_json):
+                    extra_pnginfo["workflow"] = wf_json
+            except Exception:
+                pass
+    if isinstance(prompt_graph, dict):
+        extra_pnginfo["prompt"] = prompt_graph
+    return extra_pnginfo
+
 def _is_link_value(v) -> bool:
     if not isinstance(v, list) or len(v) != 2:
         return False
@@ -853,6 +876,10 @@ def register_workflow_prompt_routes():
         extra_data = json_data.get("extra_data") if isinstance(json_data.get("extra_data"), dict) else {}
         if "client_id" in json_data:
             extra_data["client_id"] = json_data["client_id"]
+        if "extra_pnginfo" not in extra_data:
+            extra_data["extra_pnginfo"] = _build_extra_pnginfo(workflow_name, prompt)
+        elif isinstance(extra_data.get("extra_pnginfo"), dict):
+            extra_data["extra_pnginfo"].setdefault("workflowName", workflow_name)
         extra_data["create_time"] = int(time.time() * 1000)
         extra_data["_workflow_prompt_source"] = "api"
 

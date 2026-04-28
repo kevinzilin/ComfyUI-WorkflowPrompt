@@ -1,0 +1,136 @@
+{
+  "1": {
+    "inputs": {
+      "app_token": "UEqcbRRuBaDu5Xs3yrrcavFen9d",
+      "table_id": "tbl3Cf4NOftLHQjZ",
+      "view_id": "",
+      "feishu_app_id": "cli_a9f6d9827d789bdf",
+      "feishu_app_secret": "niUKOqgIiryiDnrohtu3edNHRdbepa0Q",
+      "pre_query": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "FeishuBitableQueryConfigNode",
+    "_meta": {
+      "title": "Feishu Bitable 查询配置"
+    }
+  },
+  "2": {
+    "inputs": {
+      "index": 1,
+      "batch": [
+        "3",
+        1
+      ]
+    },
+    "class_type": "FeishuBitableBatchGetNode",
+    "_meta": {
+      "title": "Feishu Bitable 从批次取内容（图片/音频/视频）"
+    }
+  },
+  "3": {
+    "inputs": {
+      "attachment_index": 0,
+      "query": [
+        "1",
+        0
+      ],
+      "attachment": [
+        "7",
+        1
+      ]
+    },
+    "class_type": "FeishuBitableDownloadAttachmentNode",
+    "_meta": {
+      "title": "Feishu Bitable 下载附件（附件字段）"
+    }
+  },
+  "4": {
+    "inputs": {
+      "field_name": "任务状态",
+      "field_value": "已完成",
+      "match_mode": "精确",
+      "value_type": "文本",
+      "connect": "并且(AND)"
+    },
+    "class_type": "FeishuBitableFilterConditionNode",
+    "_meta": {
+      "title": "Feishu Bitable 构建筛选条件（不查询）"
+    }
+  },
+  "5": {
+    "inputs": {
+      "expression": "a + 1",
+      "values.a": [
+        "6",
+        1
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Math Expression"
+    }
+  },
+  "6": {
+    "inputs": {
+      "count": 0,
+      "mode": true,
+      "total": [
+        "8",
+        1
+      ]
+    },
+    "class_type": "ImpactQueueTriggerCountdown",
+    "_meta": {
+      "title": "Queue Trigger (Countdown)"
+    }
+  },
+  "7": {
+    "inputs": {
+      "field_name": "参考图",
+      "row_index": [
+        "5",
+        1
+      ],
+      "items": [
+        "8",
+        2
+      ]
+    },
+    "class_type": "FeishuBitablePickValueNode",
+    "_meta": {
+      "title": "Feishu Bitable 取单条字段值（按行号+字段名）"
+    }
+  },
+  "8": {
+    "inputs": {
+      "page_size": 100,
+      "max_records": 2000,
+      "sort_field": "创建时间",
+      "sort_order": "升序(ASC)",
+      "force_query": false,
+      "query": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "FeishuBitableQueryRecordsNode",
+    "_meta": {
+      "title": "Feishu Bitable 执行查询（请求飞书）"
+    }
+  },
+  "13": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "2",
+        1
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  }
+}
