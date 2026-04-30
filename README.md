@@ -48,7 +48,7 @@
 
 ```json
 {
-  "workflowName": "你的工作流文件名.json"
+  "workflowName": "你的工作流文件名"
 }
 ```
 
