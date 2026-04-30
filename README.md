@@ -56,7 +56,25 @@
 
 ```json
 {
-  "workflowName": "套图写真-双z版（无换脸自动化）.json",
+  "workflowName": "工作流名称",
+  "prompt_id": "可选，不传就自动生成",
+  "client_id": "可选",
+  "partial_execution_targets": ["可选"],
+  "nodeInfoList": [
+    {
+      "nodeId": "3",
+      "fieldName": "seed",
+      "fieldValue": 123
+    }
+  ]
+}
+```
+
+支持额外信息，原封不动传入回调地址：
+
+```json
+{
+  "workflowName": "工作流名称",
   "prompt_id": "可选，不传就自动生成",
   "client_id": "可选",
   "partial_execution_targets": ["可选"],
