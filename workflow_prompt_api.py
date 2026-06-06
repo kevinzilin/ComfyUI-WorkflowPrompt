@@ -208,7 +208,7 @@ def _convert_ui_workflow_to_prompt(workflow: dict) -> tuple[dict, list, bool]:
                 break
             t = n.get("type")
             mode = n.get("mode")
-            if t != "Reroute" and mode != 4:
+            if t not in {"Reroute", "Reroute (rgthree)", "ReroutePrimitive|pysssss"} and mode != 4:
                 break
             inps = n.get("inputs")
             if not isinstance(inps, list) or not inps:
@@ -243,7 +243,13 @@ def _convert_ui_workflow_to_prompt(workflow: dict) -> tuple[dict, list, bool]:
 
         if node.get("mode") == 4:
             continue
-        if class_type in {"Reroute", "Note", "Fast Groups Bypasser (rgthree)"}:
+        if class_type in {
+            "Reroute", "Note", "Fast Groups Bypasser (rgthree)", "PrimitiveNode",
+            "Reroute (rgthree)", "Fast Muter (rgthree)", "Fast Bypasser (rgthree)",
+            "Fast Actions Button (rgthree)", "Node Collector (rgthree)",
+            "ReroutePrimitive|pysssss", "Anything Everywhere", "Anything Everywhere?",
+            "Anything Everywhere3", "Prompts Everywhere"
+        }:
             continue
 
         node_id_str = str(node_id)
@@ -292,8 +298,15 @@ def _convert_ui_workflow_to_prompt(workflow: dict) -> tuple[dict, list, bool]:
                     else:
                         origin_node_id, origin_slot = _resolve_passthrough_source(origin_node_id, origin_slot)
                     if isinstance(origin_node_id, int) and isinstance(origin_slot, int):
-                        value = [str(origin_node_id), int(origin_slot)]
-                        value_set = True
+                        resolved_origin_node = node_by_id.get(origin_node_id)
+                        if isinstance(resolved_origin_node, dict) and resolved_origin_node.get("type") == "PrimitiveNode":
+                            prim_widgets_values = resolved_origin_node.get("widgets_values")
+                            if isinstance(prim_widgets_values, list) and prim_widgets_values:
+                                value = prim_widgets_values[0]
+                                value_set = True
+                        else:
+                            value = [str(origin_node_id), int(origin_slot)]
+                            value_set = True
 
                 if not value_set and has_widget:
                     if isinstance(widgets_values, list) and widget_index < len(widgets_values):
